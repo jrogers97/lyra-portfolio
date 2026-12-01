@@ -1,20 +1,17 @@
 :root {
   --bg: #fbfaf7;
   --text: #222;
-  --muted: #6b6b6b;
-  --accent: #8a3b2e;
-  --rule: #e4e0d8;
-  --measure: 36rem;
-}
+  --muted: #4b4b4b;
+  --accent: #24353d;
+  --rule: rgba(0, 0, 0, 0.08);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #171615;
-    --text: #e8e5df;
-    --muted: #9a958c;
-    --accent: #e09a84;
-    --rule: #2e2b28;
-  }
+  /* Column tints */
+  --col-about: #f9dfe2;
+  --col-interviews: #f1ede2;
+  --col-reporting: #f8dce8;
+  --col-fiction: #e5cede;
+
+  --gutter: 0.75rem;
 }
 
 *,
@@ -24,75 +21,21 @@
 }
 
 html {
-  font-size: 112.5%; /* 18px */
+  font-size: 100%; /* 16px */
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-  line-height: 1.6;
+  font-family: "Forum", Georgia, "Times New Roman", serif;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-}
 
-main,
-footer {
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-
-main {
-  padding-top: 6rem;
-  padding-bottom: 3rem;
-}
-
-header {
-  margin-bottom: 3rem;
-}
-
-h1 {
-  font-size: 2.75rem;
-  font-weight: 600;
-  line-height: 1.1;
-  margin: 0;
-}
-
-.tagline {
-  margin: 0.5rem 0 0;
-  color: var(--muted);
-  font-style: italic;
-  font-size: 1.15rem;
-}
-
-.lede {
-  font-size: 1.3rem;
-  line-height: 1.5;
-}
-
-section + section {
-  margin-top: 2.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--rule);
-}
-
-h2 {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 1rem;
-}
-
-ul {
-  padding-left: 1.1rem;
-  margin: 0;
-}
-
-li + li {
-  margin-top: 0.5rem;
+  /* Header on top, columns fill the rest of the viewport */
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
 }
 
 a {
@@ -104,18 +47,166 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-footer {
-  padding-bottom: 3rem;
-  color: var(--muted);
-  font-size: 0.85rem;
+/* ---------- Header ---------- */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 1.25rem var(--gutter) 1rem;
 }
 
-@media (max-width: 480px) {
-  main {
-    padding-top: 3.5rem;
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- Columns ---------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.35fr 1fr;
+  gap: var(--gutter);
+  padding: 0 var(--gutter) var(--gutter);
+  flex: 1;
+  min-height: 0;
+}
+
+.col {
+  min-height: 0; /* lets grid children shrink so they can scroll */
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.col.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: 0;
+}
+
+.col-about {
+  background: var(--col-about);
+}
+.col-interviews {
+  background: var(--col-interviews);
+}
+.col-reporting {
+  background: var(--col-reporting);
+}
+.col-fiction {
+  background: var(--col-fiction);
+}
+
+h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  /* text-transform: uppercase; */
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+/* Keep column headings visible while the column scrolls */
+.col.scroll h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -1.25rem 1rem;
+  padding: 1.25rem 1.25rem 0.75rem;
+  background: inherit;
+}
+
+.col p {
+  margin: 0 0 1rem;
+}
+
+.lede {
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #4b4b4b;
+}
+
+.entries {
+  list-style: none;
+  margin: 0 0 16px 0;
+  padding: 0;
+}
+
+.entries li {
+  padding: 8px 0;
+  /* border-top: 1px solid var(--rule); */
+}
+
+.entries li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.entries a {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.entries a:hover {
+  color: var(--accent);
+}
+
+.entries .meta {
+  margin: 0.25rem 0 0.4rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.entry {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0 !important;
+}
+
+.entries li > p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1100px) {
+  body {
+    height: auto;
   }
 
-  h1 {
-    font-size: 2.25rem;
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .col.scroll {
+    max-height: 70dvh;
+  }
+}
+
+@media (max-width: 640px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .col.scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .col.scroll h2 {
+    position: static;
   }
 }
