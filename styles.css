@@ -6,10 +6,10 @@
   --rule: rgba(0, 0, 0, 0.08);
 
   /* Column tints */
-  --col-about: #f9dfe2;
-  --col-interviews: #f1ede2;
-  --col-reporting: #f8dce8;
-  --col-fiction: #e5cede;
+  --col-about: #e4f2ef;
+  --col-interviews: #cfe3df;
+  --col-reporting: #b8cfca;
+  --col-fiction: #a6bfba;
 
   --gutter: 0.75rem;
 }
