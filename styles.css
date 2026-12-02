@@ -170,6 +170,10 @@ h2 {
   color: var(--muted);
 }
 
+.entries .meta .no-ital {
+  font-style: normal;
+}
+
 .entry {
   color: var(--accent);
   font-weight: 600;
